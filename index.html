@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vacinação São Paulo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0066cc, #0052a3);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            background: white;
+            color: #0066cc;
+            transform: translateY(-2px);
+        }
+
+        main {
+            min-height: calc(100vh - 200px);
+            padding: 3rem 0;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            color: #0066cc;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid #0066cc;
+        }
+
+        .stat-card h3 {
+            color: #0066cc;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .info-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .info-section h3 {
+            color: #0066cc;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 0.5rem;
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .calendar-table th {
+            background: #0066cc;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .calendar-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .calendar-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .vaccine-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #0066cc;
+        }
+
+        .vaccine-card h4 {
+            color: #0066cc;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item h4 {
+            color: #0066cc;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+
+        .alert-box strong {
+            color: #856404;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .age-tag {
+            display: inline-block;
+            background: #0066cc;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+
+        .dose-info {
+            background: #e3f2fd;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>💉 Vacinação São Paulo</h1>
+                    <p>Proteja-se e proteja quem você ama</p>
+                </div>
+                <nav>
+                    <button onclick="showPage('home')" class="active">Home</button>
+                    <button onclick="showPage('calendario')">Calendário</button>
+                    <button onclick="showPage('tipos')">Tipos de Vacinas</button>
+                    <button onclick="showPage('faq')">FAQ</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h2>Vacinação Salva Vidas</h2>
+                <p>O Programa Nacional de Imunizações do Estado de São Paulo oferece vacinas gratuitas para toda a população. Mantenha sua carteira de vacinação em dia!</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>46M+</h3>
+                    <p>Habitantes em São Paulo</p>
+                </div>
+                <div class="stat-card">
+                    <h3>19</h3>
+                    <p>Vacinas no Calendário</p>
+                </div>
+                <div class="stat-card">
+                    <h3>5.000+</h3>
+                    <p>Postos de Vacinação</p>
+                </div>
+                <div class="stat-card">
+                    <h3>95%</h3>
+                    <p>Meta de Cobertura Vacinal</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>Por que vacinar?</h3>
+                <p style="margin-bottom: 1rem;">A vacinação é uma das medidas mais eficazes de prevenção de doenças. Ela protege não apenas quem se vacina, mas também toda a comunidade, especialmente aqueles que não podem ser vacinados por questões de saúde.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                    <div>
+                        <h4 style="color: #0066cc; margin-bottom: 0.5rem;">🛡️ Proteção Individual</h4>
+                        <p>Reduz drasticamente o risco de contrair doenças graves e potencialmente fatais.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #0066cc; margin-bottom: 0.5rem;">👨‍👩‍👧‍👦 Proteção Coletiva</h4>
+                        <p>Cria imunidade de rebanho, protegendo pessoas vulneráveis da comunidade.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #0066cc; margin-bottom: 0.5rem;">🌍 Erradicação de Doenças</h4>
+                        <p>A vacinação em massa já erradicou a varíola e controla diversas outras doenças.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <strong>⚠️ Importante:</strong> Todas as vacinas do calendário nacional são gratuitas e estão disponíveis nas Unidades Básicas de Saúde (UBS) do estado de São Paulo. Leve sempre sua carteira de vacinação!
+            </div>
+
+            <div class="info-section">
+                <h3>Como se vacinar em São Paulo</h3>
+                <ol style="font-size: 1.1rem; line-height: 2;">
+                    <li>Localize o posto de saúde mais próximo</li>
+                    <li>Leve um documento de identidade e a carteira de vacinação</li>
+                    <li>Informe ao profissional de saúde sobre alergias ou condições médicas</li>
+                    <li>Receba a vacina e aguarde 15-30 minutos no local para observação</li>
+                    <li>Registre a vacina na carteira e siga as orientações para doses futuras</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- CALENDÁRIO PAGE -->
+        <div id="calendario" class="page">
+            <div class="hero">
+                <h2>📅 Calendário de Vacinação</h2>
+                <p>Confira as vacinas recomendadas para cada faixa etária</p>
+            </div>
+
+            <div class="info-section">
+                <h3>Crianças (0 a 10 anos)</h3>
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Idade</th>
+                            <th>Vacina</th>
+                            <th>Dose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ao nascer</td>
+                            <td>BCG e Hepatite B</td>
+                            <td>Dose única (BCG) e 1ª dose (Hep B)</td>
+                        </tr>
+                        <tr>
+                            <td>2 meses</td>
+                            <td>Pentavalente, VIP, Pneumocócica 10, Rotavírus</td>
+                            <td>1ª dose</td>
+                        </tr>
+                        <tr>
+                            <td>3 meses</td>
+                            <td>Meningocócica C</td>
+                            <td>1ª dose</td>
+                        </tr>
+                        <tr>
+                            <td>4 meses</td>
+                            <td>Pentavalente, VIP, Pneumocócica 10, Rotavírus</td>
+                            <td>2ª dose</td>
+                        </tr>
+                        <tr>
+                            <td>5 meses</td>
+                            <td>Meningocócica C</td>
+                            <td>2ª dose</td>
+                        </tr>
+                        <tr>
+                            <td>6 meses</td>
+                            <td>Pentavalente, VIP</td>
+                            <td>3ª dose</td>
+                        </tr>
+                        <tr>
+                            <td>9 meses</td>
+                            <td>Febre Amarela</td>
+                            <td>Dose inicial</td>
+                        </tr>
+                        <tr>
+                            <td>12 meses</td>
+                            <td>Tríplice Viral, Pneumocócica 10, Meningocócica C</td>
+                            <td>1ª dose (Tríplice) e reforços</td>
+                        </tr>
+                        <tr>
+                            <td>15 meses</td>
+                            <td>DTP, VOP, Hepatite A, Tetra Viral</td>
+                            <td>Reforços e doses únicas</td>
+                        </tr>
+                        <tr>
+                            <td>4 anos</td>
+                            <td>DTP, VOP, Febre Amarela, Varicela</td>
+                            <td>2º reforço</td>
+                        </tr>
+                        <tr>
+                            <td>9-14 anos (meninas)</td>
+                            <td>HPV</td>
+                            <td>2 doses (intervalo de 6 meses)</td>
+                        </tr>
+                        <tr>
+                            <td>11-14 anos (meninos)</td>
+                            <td>HPV</td>
+                            <td>2 doses (intervalo de 6 meses)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-section">
+                <h3>Adolescentes e Adultos (10 a 59 anos)</h3>
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Vacina</th>
+                            <th>Público</th>
+                            <th>Esquema</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hepatite B</td>
+                            <td>Não vacinados</td>
+                            <td>3 doses (0, 1 e 6 meses)</td>
+                        </tr>
+                        <tr>
+                            <td>Febre Amarela</td>
+                            <td>Moradores de áreas de risco</td>
+                            <td>Dose única</td>
+                        </tr>
+                        <tr>
+                            <td>Tríplice Viral (sarampo, caxumba, rubéola)</td>
+                            <td>Até 29 anos</td>
+                            <td>2 doses</td>
+                        </tr>
+                        <tr>
+                            <td>Tríplice Viral</td>
+                            <td>30 a 59 anos</td>
+                            <td>1 dose</td>
+                        </tr>
+                        <tr>
+                            <td>dT (difteria e tétano)</td>
+                            <td>Todos</td>
+                            <td>Reforço a cada 10 anos</td>
+                        </tr>
+                        <tr>
+                            <td>dTpa (gestantes)</td>
+                            <td>Gestantes</td>
+                            <td>1 dose por gestação (após 20 semanas)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-section">
+                <h3>Idosos (60 anos ou mais)</h3>
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Vacina</th>
+                            <th>Indicação</th>
+                            <th>Esquema</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Influenza (Gripe)</td>
+                            <td>Todos os idosos</td>
+                            <td>Dose anual</td>
+                        </tr>
+                        <tr>
+                            <td>Pneumocócica 23</td>
+                            <td>Todos os idosos</td>
+                            <td>Dose única</td>
+                        </tr>
+                        <tr>
+                            <td>COVID-19</td>
+                            <td>Todos os idosos</td>
+                            <td>Conforme campanhas vigentes</td>
+                        </tr>
+                        <tr>
+                            <td>Herpes Zóster</td>
+                            <td>Conforme disponibilidade</td>
+                            <td>Dose única ou 2 doses</td>
+                        </tr>
+                        <tr>
+                            <td>dT (difteria e tétano)</td>
+                            <td>Todos</td>
+                            <td>Reforço a cada 10 anos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert-box">
+                <strong>📌 Atenção:</strong> Este calendário é baseado no Programa Nacional de Imunizações. Consulte sempre um profissional de saúde para orientações específicas sobre sua situação.
+            </div>
+        </div>
+
+        <!-- TIPOS DE VACINAS PAGE -->
+        <div id="tipos" class="page">
+            <div class="hero">
+                <h2>💊 Tipos de Vacinas</h2>
+                <p>Conheça as principais vacinas disponíveis no SUS</p>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>BCG</h4>
+                <span class="age-tag">Recém-nascidos</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong> Formas graves de tuberculose (meníngea e miliar)</p>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> Dose única ao nascer
+                </div>
+                <p style="margin-top: 1rem;"><strong>Importante:</strong> A cicatriz da BCG é normal e aparece cerca de 3 a 6 semanas após a vacinação.</p>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>Hepatite B</h4>
+                <span class="age-tag">Todas as idades</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong> Hepatite B, doença que afeta o fígado</p>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> 3 doses - ao nascer, 1 mês e 6 meses
+                </div>
+                <p style="margin-top: 1rem;">Previne cirrose hepática e câncer de fígado relacionados à hepatite B.</p>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>Pentavalente</h4>
+                <span class="age-tag">2, 4 e 6 meses</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong></p>
+                <ul>
+                    <li>Difteria</li>
+                    <li>Tétano</li>
+                    <li>Coqueluche</li>
+                    <li>Hepatite B</li>
+                    <li>Haemophilus influenzae tipo B (meningite e outras infecções)</li>
+                </ul>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> 3 doses aos 2, 4 e 6 meses
+                </div>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>VIP/VOP (Poliomielite)</h4>
+                <span class="age-tag">2 a 15 meses</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong> Poliomielite (paralisia infantil)</p>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> VIP aos 2, 4 e 6 meses + VOP (gotinha) aos 15 meses e 4 anos
+                </div>
+                <p style="margin-top: 1rem;">A poliomielite foi erradicada do Brasil graças à vacinação em massa.</p>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>Pneumocócica 10 valente</h4>
+                <span class="age-tag">2 a 12 meses</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong> Doenças causadas pelo pneumococo (meningite, pneumonia, otite)</p>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> 2 doses (2 e 4 meses) + reforço aos 12 meses
+                </div>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>Rotavírus</h4>
+                <span class="age-tag">2 e 4 meses</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong> Gastroenterite causada por rotavírus</p>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> 2 doses aos 2 e 4 meses (oral)
+                </div>
+                <p style="margin-top: 1rem;"><strong>Atenção:</strong> Prazos máximos - 1ª dose até 3 meses e 15 dias; 2ª dose até 7 meses e 29 dias.</p>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>Meningocócica C</h4>
+                <span class="age-tag">3 meses a adolescentes</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong> Meningite meningocócica tipo C</p>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> 2 doses (3 e 5 meses) + reforço aos 12 meses + reforço adolescente
+                </div>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>Febre Amarela</h4>
+                <span class="age-tag">9 meses em diante</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong> Febre amarela</p>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> Dose aos 9 meses + reforço aos 4 anos
+                </div>
+                <p style="margin-top: 1rem;"><strong>Importante:</strong> Essencial para moradores e viajantes de áreas com recomendação de vacinação.</p>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>Tríplice Viral (SCR)</h4>
+                <span class="age-tag">12 meses a 59 anos</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong></p>
+                <ul>
+                    <li>Sarampo</li>
+                    <li>Caxumba</li>
+                    <li>Rubéola</li>
+                </ul>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> 1ª dose aos 12 meses + 2ª dose aos 15 meses (com a Tetra viral)
+                </div>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>HPV (Papilomavírus Humano)</h4>
+                <span class="age-tag">9 a 14 anos</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong> Infecções por HPV que causam câncer de colo de útero, vagina, vulva, pênis, ânus e orofaringe</p>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> 2 doses com intervalo de 6 meses
+                </div>
+                <p style="margin-top: 1rem;">Disponível para meninas e meninos de 9 a 14 anos.</p>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>Influenza (Gripe)</h4>
+                <span class="age-tag">Grupos prioritários</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong> Vírus da gripe (Influenza)</p>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> Dose anual
+                </div>
+                <p style="margin-top: 1rem;"><strong>Grupos prioritários:</strong> Idosos, crianças de 6 meses a 5 anos, gestantes, puérperas, profissionais de saúde, povos indígenas, portadores de doenças crônicas, entre outros.</p>
+            </div>
+
+            <div class="vaccine-card">
+                <h4>COVID-19</h4>
+                <span class="age-tag">6 meses em diante</span>
+                <p style="margin-top: 1rem;"><strong>Protege contra:</strong> COVID-19 e suas complicações</p>
+                <div class="dose-info">
+                    <strong>Esquema:</strong> Varia conforme faixa etária e campanhas vigentes
+                </div>
+                <p style="margin-top: 1rem;">Consulte a unidade de saúde mais próxima para informações atualizadas sobre doses e reforços.</p>
+            </div>
+        </div>
+
+        <!-- FAQ PAGE -->
+        <div id="faq" class="page">
+            <div class="hero">
+                <h2>❓ Perguntas Frequentes</h2>
+                <p>Tire suas dúvidas sobre vacinação</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>As vacinas são seguras?</h4>
+                <p>Sim! Todas as vacinas disponibilizadas pelo SUS passam por rigorosos testes de segurança e eficácia antes de serem aprovadas pela ANVISA. Os benefícios da vacinação são muito maiores que os raros riscos de efeitos adversos graves. Milhões de doses são aplicadas anualmente com segurança comprovada.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Perdi minha carteira de vacinação. O que fazer?</h4>
+                <p>Procure a Unidade Básica de Saúde onde você costuma se vacinar. Eles podem consultar o sistema e emitir uma segunda via da carteira com o histórico de vacinas registradas. É importante manter a carteira sempre atualizada e em local seguro.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Posso tomar várias vacinas no mesmo dia?</h4>
+                <p>Sim! Na maioria dos casos, é possível e seguro tomar múltiplas vacinas no mesmo dia. Isso é comum principalmente no calendário infantil. O profissional de saúde irá orientá-lo sobre quais vacinas podem ser administradas simultaneamente.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Quais são os possíveis efeitos colaterais?</h4>
+                <p>Os efeitos colaterais mais comuns são leves e temporários, como dor no local da aplicação, febre baixa e mal-estar. Esses sintomas geralmente desaparecem em 1-3 dias. Reações graves são extremamente raras. Se você apresentar sintomas preocupantes, procure atendimento médico.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Grávidas podem se vacinar?</h4>
+                <p>Sim! Algumas vacinas são especialmente recomendadas durante a gestação, como a dTpa (contra difteria, tétano e coqueluche) e a influenza. No entanto, algumas vacinas são contraindicadas na gravidez. Sempre consulte seu obstetra e informe ao profissional de saúde que está grávida antes de se vacinar.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Pessoas com doenças crônicas podem se vacinar?</h4>
+                <p>Sim, e devem! Pessoas com doenças crônicas como diabetes, hipertensão, asma, doenças cardíacas e outras condições têm maior risco de complicações por doenças infecciosas. Por isso, a vacinação é ainda mais importante para esses grupos. Sempre informe sua condição de saúde ao profissional que irá aplicar a vacina.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Vacinas causam autismo?</h4>
+                <p>Não! Esta é uma informação falsa que foi completamente desmentida pela ciência. Inúmeros estudos em todo o mundo comprovam que não existe nenhuma relação entre vacinas e autismo. O estudo que originou essa falsa afirmação foi fraudulento e seu autor perdeu a licença médica.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Por que é importante vacinar mesmo contra doenças raras?</h4>
+                <p>Muitas doenças são raras justamente porque a vacinação tem sido eficaz em preveni-las. Se a cobertura vacinal cair, essas doenças podem voltar a se espalhar rapidamente, como já aconteceu com o sarampo em alguns países. A vacinação protege não apenas você, mas também pessoas que não podem se vacinar por motivos de saúde.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Quanto tempo dura a proteção das vacinas?</h4>
+                <p>Varia de acordo com cada vacina. Algumas conferem proteção por toda a vida (como a febre amarela), outras requerem reforços periódicos (como a dT a cada 10 anos), e algumas precisam ser renovadas anualmente (como a gripe). Por isso é importante manter a carteira de vacinação atualizada e seguir o calendário recomendado.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Preciso apresentar documentos para me vacinar?</h4>
+                <p>Sim. É necessário apresentar documento de identidade (RG, CNH, carteira de trabalho) e a carteira de vacinação. Para crianças, também pode ser solicitada a certidão de nascimento. Caso não tenha a carteira, uma nova será emitida no posto de saúde.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Onde encontro os postos de vacinação em São Paulo?</h4>
+                <p>As vacinas estão disponíveis em todas as Unidades Básicas de Saúde (UBS) do estado. Você pode localizar a unidade mais próxima através do site da Secretaria de Saúde do seu município ou ligando para o telefone 136 (Alô Saúde). Algumas campanhas também oferecem vacinação em shoppings, escolas e outros locais estratégicos.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>O que é imunidade de rebanho?</h4>
+                <p>Imunidade de rebanho (ou coletiva) ocorre quando uma grande parte da população está imunizada contra uma doença, dificultando sua transmissão. Isso protege indiretamente pessoas que não podem ser vacinadas (bebês muito novos, pessoas com sistema imunológico comprometido, etc). Por isso, vacinar-se é um ato de responsabilidade social.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Posso tomar vacina com febre ou resfriado?</h4>
+                <p>Depende da situação. Resfriados leves geralmente não impedem a vacinação. No entanto, em caso de febre alta ou infecção mais grave, é recomendável adiar a vacinação. O profissional de saúde avaliará cada caso e decidirá se é seguro vacinar naquele momento.</p>
+            </div>
+
+            <div class="alert-box">
+                <strong>🔍 Não encontrou sua dúvida?</strong> Entre em contato com a Secretaria de Saúde do seu município ou ligue para o Alô Saúde: 136. Profissionais qualificados estão prontos para esclarecer suas dúvidas sobre vacinação.
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Vacinação São Paulo</strong></p>
+            <p>Secretaria de Saúde do Estado de São Paulo</p>
+            <p style="margin-top: 1rem;">Alô Saúde: 136 | Emergências: 192</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">© 2025 - Informações baseadas no Programa Nacional de Imunizações</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Esconde todas as páginas
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Remove active de todos os botões
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Mostra a página selecionada
+            document.getElementById(pageId).classList.add('active');
+            
+            // Adiciona active ao botão clicado
+            event.target.classList.add('active');
+            
+            // Scroll para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
